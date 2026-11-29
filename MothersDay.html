@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f7">
+<title>روز مادر ❤️</title>
+<style>
+:root{
+  --pink:#e85d83;--pink-dark:#c83e68;--soft:#fff1f5;--ink:#49333c;
+  --muted:#8c707b;--white:#fff;--shadow:0 18px 55px rgba(174,76,111,.13)
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:#fff7f9}
+body{
+  margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 15% 12%,#ffe0e9 0,transparent 28%),
+             radial-gradient(circle at 90% 85%,#ffe9d9 0,transparent 27%),
+             linear-gradient(145deg,#fff8fa,#fff0f4);
+  display:flex;align-items:center;justify-content:center;padding:22px 14px;overflow-x:hidden
+}
+button{font:inherit}
+.app{width:min(100%,650px);position:relative;z-index:1}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 4px 12px}
+.brand{font-size:13px;color:var(--muted);font-weight:700}
+.step-label{font-size:12px;color:var(--pink-dark);font-weight:700}
+.progress{height:7px;background:#f5dce5;border-radius:20px;overflow:hidden;margin:0 4px 18px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#f5a0b8,var(--pink));border-radius:20px;transition:width .45s ease}
+.card{
+  background:rgba(255,255,255,.93);border:1px solid rgba(232,93,131,.12);
+  border-radius:27px;padding:clamp(22px,5vw,38px);box-shadow:var(--shadow);
+  min-height:390px;display:flex;flex-direction:column;animation:cardIn .42s ease both
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.kicker{color:var(--pink);font-size:12px;font-weight:700;letter-spacing:.2px;margin-bottom:13px}
+h1{font-size:clamp(21px,5vw,29px);line-height:1.8;margin:0 0 24px;font-weight:800}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.9;margin:-12px 0 22px}
+.options{display:grid;gap:11px}
+.option{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:right;
+  border:1.5px solid #f1dce3;background:#fffafb;color:var(--ink);
+  border-radius:17px;padding:15px 14px;min-height:58px;cursor:pointer;
+  line-height:1.9;font-size:15px;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
+  -webkit-tap-highlight-color:transparent
+}
+.option:active{transform:scale(.985)}
+.option:hover{border-color:#e9a2b8;background:#fff5f8}
+.option.selected{border-color:var(--pink);background:#fff0f5;box-shadow:0 0 0 3px rgba(232,93,131,.09)}
+.option:focus-visible,.btn:focus-visible{outline:3px solid #f4a6bd;outline-offset:3px}
+.option-number{
+  flex:0 0 29px;height:29px;border-radius:10px;background:#fde4ec;color:var(--pink-dark);
+  display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:1px;direction:ltr
+}
+.option.selected .option-number{background:var(--pink);color:white}
+.option-text{flex:1;overflow-wrap:anywhere}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:25px}
+.btn{
+  border:0;border-radius:14px;padding:13px 20px;min-height:48px;cursor:pointer;
+  font-weight:700;font-size:14px;transition:transform .18s,opacity .18s,background .18s;
+  -webkit-tap-highlight-color:transparent
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--pink);color:white;box-shadow:0 8px 20px rgba(232,93,131,.2)}
+.btn-primary:hover{background:var(--pink-dark)}
+.btn-secondary{background:#fff0f5;color:var(--pink-dark)}
+.btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.center-actions{justify-content:center}
+.message{
+  background:linear-gradient(135deg,#fff1f5,#fff8fa);border:1px solid #f7d8e2;
+  border-radius:19px;padding:22px 17px;text-align:center;font-size:clamp(17px,4vw,21px);
+  font-weight:700;line-height:2;margin:8px 0 20px;animation:pop .35s ease both
+}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.dots{display:flex;justify-content:center;gap:7px;margin:0 0 19px}
+.dot{width:7px;height:7px;border-radius:50%;background:#f3d3de}
+.dot.active{background:var(--pink);width:21px;border-radius:8px}
+.final-card{line-height:2.15;font-size:15px;white-space:normal}
+.final-card h1{text-align:center;color:var(--pink-dark);margin-bottom:20px}
+.final-card p{margin:0 0 13px}
+.final-sign{text-align:center;color:var(--pink-dark);font-weight:800;margin-top:18px!important}
+.heart{position:fixed;bottom:-35px;z-index:0;pointer-events:none;opacity:0;animation:floatUp 8s linear infinite;color:#ee91aa}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.48}85%{opacity:.35}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.infinity{font-size:clamp(38px,9vw,58px);color:var(--pink-dark);text-align:center;margin:3px 0 13px}
+.small-note{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:480px){
+ body{padding:14px 10px;align-items:flex-start}
+ .app{margin:auto 0}
+ .card{border-radius:22px;min-height: min(580px, calc(100vh - 72px));padding:23px 17px}
+ h1{line-height:1.65;margin-bottom:20px}
+ .option{padding:13px 11px;font-size:14px;gap:9px}
+ .actions{padding-top:20px}
+ .btn{padding:12px 16px}
+ .final-card{font-size:14px;line-height:2}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topline">
+    <div class="brand">یک بازی کوچولو برای مامان ❤️</div>
+    <div class="step-label" id="stepLabel">سؤال ۱ از ۷</div>
+  </div>
+  <div class="progress" aria-label="میزان پیشرفت"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="card" id="screen" aria-live="polite"></main>
+</div>
+<script>
+(() => {
+  "use strict";
+
+  const questions = [
+    {
+      title:"وقتی متین مریض میشه واکنش مامان چیه؟ 🩺",
+      options:[
+        "وقتی بهت میگن ماسک بزن نمیزنی همین میشه دیگه 😒",
+        "الهییی بچم مریض شودهه 🥺❤️",
+        "بهت که گفتم اقد بهم خوری نکن ریخ میزنی 😂"
+      ]
+    },
+    {
+      title:"وقتی متین دنبال چیزی میگرده: 🔍",
+      options:[
+        "همونجاست مگه نمیبینی 🙄",
+        "بیام پیداش کنم بکنمش تو چشمات؟ 😂",
+        "شلخته ای دیگه نظم نداری 😑",
+        "همه موارد 🤣"
+      ]
+    },
+    {
+      title:"اگه مامان یه ابرقدرت داشته باشه اون چیه؟ 🦸‍♀️",
+      options:[
+        "از تو چشمای متین میخونه که چی خرابکاری کرده 👀",
+        "هنوز متین سوار ماشین نشده می‌فهمه خوبه یا بده 🚗",
+        "بهترین بازیکن موش سرآشپز باشه 🐭👨‍🍳",
+        "(همه موارد الکی که بهش نمیگن مامان) 😂"
+      ]
+    },
+    {
+      title:"پسر خوبیم؟ 😇",
+      options:["آره 🥰","نه 😈"]
+    },
+    {
+      title:"مامان هر لحظه باید آماده چی باشه؟ 📞",
+      options:[
+        "سوپرایز برای مناسبتا 🎁",
+        "زنگ زدن به مجیدی و محمدی 📱",
+        "موجودی اعلام کن 💰",
+        "مورد دو و سه 😂"
+      ]
+    },
+    {
+      title:"مهمترین حقیقت درباره مامان چیه؟ ❤️",
+      options:[
+        "همیشه یه چیزی برای نگرانی پیدا می کنه 🥲",
+        "غرغرهاش هم تهش از دوست داشتنه. ❤️",
+        "بدون اون خونه یه چیزی کم داره 🏡",
+        "همه گزینه ها؛ تازه خیلی بیشتر 🥹💗"
+      ],
+      labels:["الف","ب","ج","د"]
+    },
+    {
+      title:"چقدر دوستم داری؟ 💗",
+      options:["هوچ 🥺","پوچ 😐","زیاد ❤️","وری وری وری زیاد 🥰"]
+    }
+  ];
+
+  const noMessages = [
+    "برا تایید دوباره بزن 🤨",
+    "گیر دادیااا 😂",
+    "مگه نمیبینی خرابه گزینه اولو بزن 😑",
+    "ینی اقد بدم ول کن نیسی☹️💔"
+  ];
+  const specialMessages = [
+    "اصنم بات قهلم 😤",
+    "پسر به این خوبی گلی خلی 🥹",
+    "فقط همیقد دوسش داریی؟ 🥺",
+    "حالا میخوای بدونی چقد دوست دارم؟ ❤️"
+  ];
+
+  const state = {
+    page:0,
+    answers:Array(7).fill(null),
+    noStage:0,
+    specialStage:0,
+    infinityAnswer:null,
+    infinityMessage:""
+  };
+
+  const screen = document.getElementById("screen");
+  const stepLabel = document.getElementById("stepLabel");
+  const progressFill = document.getElementById("progressFill");
+
+  function updateProgress(){
+    const p = state.page <= 6 ? ((state.page + 1) / 7) * 100 :
+              state.page === 7 ? 88 : state.page === 8 ? 94 : 100;
+    progressFill.style.width = p + "%";
+    stepLabel.textContent = state.page <= 6 ? `سؤال ${state.page + 1} از ۷` :
+      state.page === 7 ? "پیام‌های ویژه" : state.page === 8 ? "یه سؤال بی‌نهایت" : "برای مامان ❤️";
+  }
+
+  function make(tag, className, text){
+    const el=document.createElement(tag);
+    if(className) el.className=className;
+    if(text!==undefined) el.textContent=text;
+    return el;
+  }
+  function clearScreen(){
+    screen.replaceChildren();
+    screen.className="card";
+    updateProgress();
+  }
+  function addKicker(text){
+    screen.append(make("div","kicker",text));
+  }
+  function addActions(previous, next, nextLabel="بعدی"){
+    const actions=make("div","actions");
+    const prev=make("button","btn btn-secondary","قبلی");
+    prev.type="button";prev.disabled=!previous;prev.addEventListener("click",goBack);
+    actions.append(prev);
+    const nxt=make("button","btn btn-primary",nextLabel);
+    nxt.type="button";nxt.disabled=!next;nxt.addEventListener("click",goNext);
+    actions.append(nxt);
+    screen.append(actions);
+  }
+  function addOptionButtons(options, selected, onChoose, labels){
+    const list=make("div","options");
+    options.forEach((option,i)=>{
+      const b=make("button","option"+(selected===i?" selected":""));
+      b.type="button";b.setAttribute("aria-pressed",selected===i?"true":"false");
+      const number=make("span","option-number",labels ? labels[i] : String(i+1));
+      const text=make("span","option-text",option);
+      b.append(number,text);
+      b.addEventListener("click",()=>onChoose(i));
+      list.append(b);
+    });
+    screen.append(list);
+  }
+
+  function renderQuestion(index){
+    state.page=index;clearScreen();
+    const q=questions[index];
+    addKicker(`پرسش ${["اول","دوم","سوم","چهارم","پنجم","ششم","هفتم"][index]} ✨`);
+    screen.append(make("h1","",q.title));
+    addOptionButtons(q.options,state.answers[index],i=>chooseAnswer(index,i),q.labels);
+    const chosen=state.answers[index]!==null;
+    addActions(index>0,chosen);
+  }
+
+  function chooseAnswer(index,choice){
+    state.answers[index]=choice;
+    if(index===3){
+      if(choice===0){state.noStage=0;renderQuestion(4);}
+      else{
+        if(state.noStage<4){renderNoMessage();}
+        else{renderQuestion(4);}
+      }
+      return;
+    }
+    if(index===6){
+      state.specialStage=0;
+      renderSpecialMessage();
+      return;
+    }
+    renderQuestion(index);
+  }
+
+  function renderNoMessage(){
+    state.page=3;clearScreen();
+    addKicker("یه جواب کوچولو از مامان 😈");
+    screen.append(make("h1","","پسر خوبیم؟ 😇"));
+    const dots=make("div","dots");
+    noMessages.forEach((_,i)=>dots.append(make("span","dot"+(i===state.noStage?" active":""))));
+    screen.append(dots);
+    screen.append(make("div","message",noMessages[state.noStage]));
+    const actions=make("div","actions");
+    const back=make("button","btn btn-secondary","قبلی");
+    back.type="button";back.addEventListener("click",()=>renderQuestion(3));
+    actions.append(back);
+    const next=make("button","btn btn-primary",state.noStage<4?"نه 😈":"رفتن به سؤال بعدی");
+    next.type="button";
+    next.addEventListener("click",()=>{
+      if(state.noStage<4){state.noStage++;renderNoMessage();}
+      else renderQuestion(4);
+    });
+    actions.append(next);screen.append(actions);
+  }
+
+  function renderSpecialMessage(){
+    state.page=6;clearScreen();
+    addKicker("حرفای مامان برای متین 💗");
+    screen.append(make("h1","","چقدر دوستم داری؟ 💗"));
+    const dots=make("div","dots");
+    specialMessages.forEach((_,i)=>dots.append(make("span","dot"+(i===state.specialStage?" active":""))));
+    screen.append(dots);
+    screen.append(make("div","message",specialMessages[state.specialStage]));
+    const actions=make("div","actions");
+    const back=make("button","btn btn-secondary","قبلی");
+    back.type="button";back.addEventListener("click",()=>renderQuestion(6));
+    actions.append(back);
+    const next=make("button","btn btn-primary",state.specialStage<3?"ادامه ❤️":"بگو ببینم 👀");
+    next.type="button";
+    next.addEventListener("click",()=>{
+      if(state.specialStage<3){state.specialStage++;renderSpecialMessage();}
+      else renderInfinity();
+    });
+    actions.append(next);screen.append(actions);
+  }
+
+  function renderInfinity(){
+    state.page=8;clearScreen();
+    addKicker("یه سؤال با جواب عجیب و غریب ✨");
+    screen.append(make("div","infinity","∞"));
+    screen.append(make("h1","","اقد دوست دارم 1÷(0) ❤️"));
+    screen.append(make("p","subtitle","میدونی چقد میشه؟ 🤔"));
+    addOptionButtons(["اره 😎","نه 🥲"],state.infinityAnswer,i=>{
+      state.infinityAnswer=i;
+      state.infinityMessage=i===0?"آورین مامان ریاضیدان 🧠😂":"∞ (بینهایت وفراتر از آن)";
+      renderInfinityResult();
+    });
+    const actions=make("div","actions");
+    const back=make("button","btn btn-secondary","قبلی");back.type="button";
+    back.addEventListener("click",()=>renderSpecialMessage());actions.append(back);
+    const next=make("button","btn btn-primary","پایان ❤️");next.type="button";
+    next.disabled=state.infinityAnswer===null;next.addEventListener("click",renderFinal);
+    actions.append(next);screen.append(actions);
+  }
+
+  function renderInfinityResult(){
+    clearScreen();
+    addKicker("جواب مامان ❤️");
+    screen.append(make("h1","","میدونی چقد میشه؟ 🤔"));
+    screen.append(make("div","message",state.infinityMessage));
+    const actions=make("div","actions");
+    const back=make("button","btn btn-secondary","تغییر جواب");back.type="button";
+    back.addEventListener("click",renderInfinity);actions.append(back);
+    const next=make("button","btn btn-primary","دیدن پیام پایانی ❤️");next.type="button";
+    next.addEventListener("click",renderFinal);actions.append(next);screen.append(actions);
+  }
+
+  function renderFinal(){
+    state.page=9;clearScreen();
+    screen.classList.add("final-card");
+    addKicker("از ته قلب متین ❤️");
+    const title=make("h1","","برای قشنگ‌ترین آدم زندگی من... ❤️");
+    screen.append(title);
+    const paragraphs=[
+      "مامان جانم...",
+      "شاید خیلی وقت‌ها به غر زدنت بخندم،",
+      "شاید به نگرانی‌هات بگم «باز شروع کردی؟»",
+      "شاید گاهی به جای گوش دادن به حرفات، فقط بگم «چشم مامان!» و کار خودمو بکنم! 😂",
+      "اما پشت تمام این شوخی‌ها یه حقیقت بزرگ هست...",
+      "اینکه هیچ‌کس توی این دنیا مثل تو حواسش به من نیست.",
+      "هیچ‌کس مثل تو از یه سرفه کوچیک من نگران نمی‌شه،",
+      "هیچ‌کس مثل تو از خوشحالیم خوشحال و از ناراحتیم دلگیر نمی‌شه.",
+      "تو همون آدمی هستی که حتی وقتی خودم حواسم به خودم نیست، حواسش به منه.",
+      "همون کسی که عشقش رو گاهی با یه بشقاب غذا، گاهی با یه عالمه نصیحت و گاهی با هزار بار گفتنِ «مراقب خودت باش» نشون می‌ده.",
+      "مامان...",
+      "اگه قرار بود از بین تمام آدم‌های دنیا، دوباره یکی رو به عنوان مادرم انتخاب کنم، باز هم تو رو انتخاب می‌کردم؛ با تمام نگرانی‌هات، غرغر‌هات، خنده‌هات و مهربونی‌های بی‌پایانت.",
+      "ممنونم که مادرمی؛",
+      "نه فقط امروز، بلکه برای تمام روزهایی که با بودنت، دنیا رو برام جای قشنگ‌تری کردی.",
+      "دوستت دارم، بیشتر از چیزی که بشه با کلمه‌ها گفت...",
+      "و حتی بیشتر از اون عدد بی‌نهایتی که چند لحظه قبل دیدی! ♾️❤️",
+      "روزت مبارک، قشنگ‌ترین مامان دنیا"
+    ];
+    paragraphs.forEach((p,i)=>{
+      const para=make("p","",p);
+      if(i===0||i===10||i===16) para.style.fontWeight="800";
+      screen.append(para);
+    });
+    const sign=make("p","final-sign","از طرف پسر همیشه دردسرسازت،\nمتین ❤️");
+    sign.style.whiteSpace="pre-line";screen.append(sign);
+    screen.append(make("p","final-sign","این سایت تموم شد، ولی دوست داشتن من به تو هیچ‌وقت تموم نمی‌شه... ❤️"));
+    const actions=make("div","actions center-actions");
+    const restart=make("button","btn btn-secondary","از اول ببینیم ↺");
+    restart.type="button";restart.addEventListener("click",restartAll);
+    actions.append(restart);screen.append(actions);
+  }
+
+  function renderQuestionStart(){
+    renderQuestion(state.page);
+  }
+  function goNext(){
+    if(state.page<6 && state.answers[state.page]!==null) renderQuestion(state.page+1);
+  }
+  function goBack(){
+    if(state.page===0)return;
+    if(state.page===3){renderQuestion(2);return;}
+    if(state.page===4){renderQuestion(3);return;}
+    if(state.page===5){renderQuestion(4);return;}
+    if(state.page===6){renderQuestion(5);return;}
+    if(state.page===8){renderSpecialMessage();return;}
+    if(state.page===9){renderInfinityResult();return;}
+    renderQuestion(Math.max(0,state.page-1));
+  }
+  function restartAll(){
+    state.page=0;state.answers=Array(7).fill(null);state.noStage=0;
+    state.specialStage=0;state.infinityAnswer=null;state.infinityMessage="";
+    renderQuestion(0);
+  }
+
+  function addHeart(){
+    const heart=make("div","heart",Math.random()>.5?"♥":"♡");
+    heart.style.left=(Math.random()*100)+"%";
+    heart.style.fontSize=(12+Math.random()*16)+"px";
+    heart.style.animationDelay=(Math.random()*5)+"s";
+    heart.style.animationDuration=(7+Math.random()*4)+"s";
+    document.body.append(heart);
+    setTimeout(()=>heart.remove(),12000);
+  }
+  for(let i=0;i<7;i++) setTimeout(addHeart,i*850);
+  renderQuestionStart();
+})();
+</script>
+</body>
+</html>
